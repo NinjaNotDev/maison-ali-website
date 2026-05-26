@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Maison Ali · Cafe & Eatery Sidoarjo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefcf8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #111111;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .logo p {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: #b48c5c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #dddddd;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #b47c48;
+        }
+
+        /* Hero dengan foto */
+        .hero-photo {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #e0c8a8;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #f5e2c9;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            max-width: 550px;
+            margin: 0 auto 30px;
+            color: #f0ece8;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-outline-light {
+            padding: 10px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #b47c48;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #9b653a;
+        }
+
+        .btn-outline-light {
+            border: 1.5px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #b47c48;
+        }
+
+        /* Quote */
+        .quote-section {
+            background: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #e0c8a8;
+            line-height: 1.4;
+        }
+
+        /* Tentang */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #2c2418;
+        }
+
+        .story {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text p {
+            line-height: 1.7;
+            color: #5c4a36;
+            margin: 16px 0;
+        }
+
+        .story-img {
+            flex: 1;
+            background: #e6d9ce;
+            border-radius: 28px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a8896a;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            flex: 1;
+            background: white;
+            padding: 24px 16px;
+            text-align: center;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0e8df;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #b47c48;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+        }
+
+        /* Menu */
+        .menu-section {
+            margin: 40px 0;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #b47c48;
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px solid #f2ebe3;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .menu-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .menu-price {
+            color: #b47c48;
+        }
+
+        .menu-desc {
+            font-size: 0.75rem;
+            color: #8b735b;
+            line-height: 1.4;
+        }
+
+        /* Galeri */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: #e9e0d6;
+            height: 160px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a8896a;
+        }
+
+        /* Lokasi */
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #fefaf5;
+            border-radius: 32px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            width: 28px;
+            color: #b47c48;
+        }
+
+        .map-placeholder {
+            flex: 1;
+            background: #ddd2c6;
+            border-radius: 24px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b5340;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #eee7df;
+            font-size: 0.7rem;
+            color: #aa9b8a;
+        }
+
+        @media (max-width: 700px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .quote-text { font-size: 1.2rem; }
+            .navbar .container { flex-direction: column; text-align: center; }
+            .nav-links { gap: 20px; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h1>Maison Ali</h1>
+            <p>CAFE & EATERY</p>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#menu">Menu</a>
+            <a href="#lokasi">Lokasi</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero dengan foto (GANTI LINK FOTO ANDA DI BAWAH) -->
+<section class="hero-photo" style="background-image: url('https://cdn.phototourl.com/free/2026-05-26-5407babf-d20a-43ba-9958-55c3abe89d41.webp');">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Sidoarjo's Finest ✦</div>
+            <h1>Maison Ali</h1>
+            <div class="hero-tagline">eat, drink, belong</div>
+            <p class="hero-desc">Temukan ketenangan di tengah kesibukan kota Sidoarjo. Tempat nyaman untuk nongkrong, bekerja, meeting, atau sekadar menikmati kopi terbaik bersama keluarga tercinta.</p>
+            <div class="btn-group">
+                <a href="#menu" class="btn-primary">Lihat Menu</a>
+                <a href="#lokasi" class="btn-outline-light">Lokasi Kami</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote -->
+<div class="quote-section">
+    <div class="container">
+        <div class="quote-text">
+            <i class="fas fa-quote-left"></i> 
+            Mari ciptakan cerita dan memori manis anda bersama kami di Maison Ali!
+            <i class="fas fa-quote-right"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Konten -->
+<div class="container">
+    <section id="tentang" class="section-padding">
+        <div class="story">
+            <div class="story-text">
+                <h2>CERITA KAMI : MAISON ALI SIDOARJO</h2>
+                <p>Selamat datang di Maison Ali, rumah bagi para pencinta kuliner yang mendambakan kehangatan rasa dan kenyamanan suasana di jantung kota Sidoarjo.Berawal dari sebuah mimpi untuk menghadirkan tempat berkumpul yang hangat layaknya di rumah sendiri (Maison berarti Rumah dalam bahasa Prancis), Maison Ali hadir sebagai perpaduan sempurna antara cita rasa autentik dan sentuhan modern. Kami percaya bahwa setiap hidangan memiliki cerita, dan setiap momen makan bersama adalah sebuah perayaan.<p>Di balik setiap sajian, terdapat pemilihan bahan baku yang teliti. Kami percaya bahwa rasa yang jujur bermula dari bahan-bahan segar yang diolah dengan penuh kasih oleh tangan-tangan terampil di dapur kami. Dari aroma kopi pilihan hingga hidangan penutup yang manis, semuanya kami siapkan untuk memanjakan lidah Anda.
+    </section>
+  <div class="features">
+        <div class="feature-card"><i class="fas fa-couch"></i><h3>Cozy Interior</h3><p>Interior yang mengusung konsep modern, aesthetic glass house, mewah, dan sangat cozy.</p></div>
+        <div class="feature-card"><i class="fas fa-mug-hot"></i><h3>Specialty Coffee</h3><p>Suasana santai sore hari, area semi-outdoor yang sejuk.Definisi chillin' sore sebenernya!</p></div>
+        <div class="feature-card"><i class="fas fa-users"></i><h3>Family Friendly</h3><p>Area indoor yang luas, suasana yang nyaman untuk segala usia, serta adanya mini playground di area luar agar anak-anak tidak bosan.</p></div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2 style="text-align: center;">Menu</h2>
+        <div class="menu-tabs">
+            <button class="tab-btn active" data-cat="coffee">Coffee</button>
+            <button class="tab-btn" data-cat="drinks">Minuman</button>
+            <button class="tab-btn" data-cat="food">Makanan</button>
+            <button class="tab-btn" data-cat="snack">Snack</button>
+        </div>
+
+        <!-- Coffee -->
+        <div id="menu-coffee" class="menu-category active-cat">
+            <div class="menu-grid">
+                <div class="menu-item"><div class="menu-name"><span>Espresso</span><span class="menu-price">Rp 12.000</span></div><div class="menu-desc">Single shot kopi hitam pekat</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Long Black</span><span class="menu-price">Rp 22.000</span></div><div class="menu-desc">Espresso dicampur air panas</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Flat White</span><span class="menu-price">Rp 24.000</span></div><div class="menu-desc">Espresso dengan steamed milk lembut</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Cold Brew</span><span class="menu-price">Rp 30.000</span></div><div class="menu-desc">Kopi dingin smooth khas</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Cappucino</span><span class="menu-price">Rp 26.000</span></div><div class="menu-desc">Espresso dengan busa susu creamy</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Mocha</span><span class="menu-price">Rp 26.000</span></div><div class="menu-desc">Perpaduan kopi, coklat, dan susu</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Kopi Susu Van Java</span><span class="menu-price">Rp 25.000</span></div><div class="menu-desc">Kopi susu dengan gula aren lokal</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Pistachio Cafe Latte</span><span class="menu-price">Rp 25.000</span></div><div class="menu-desc">Iced latte rasa pistachio Italia</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Manuka Arome Americano</span><span class="menu-price">Rp 23.000</span></div><div class="menu-desc">Long black dengan sentuhan madu</div></div>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div id="menu-drinks" class="menu-category" style="display:none">
+            <div class="menu-grid">
+                <div class="menu-item"><div class="menu-name"><span>Da Hong Pao Milk Tea</span><span class="menu-price">Rp 25.000</span></div><div class="menu-desc">Premium tea dengan susu</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Earl Grey Milk Tea</span><span class="menu-price">Rp 23.000</span></div><div class="menu-desc">Teh aroma citrus dengan susu</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Lychee Tea</span><span class="menu-price">Rp 23.000</span></div><div class="menu-desc">Black tea dengan leci segar</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Lemon Tea</span><span class="menu-price">Rp 20.000</span></div><div class="menu-desc">Black tea dengan lemon</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Hokkaido Matcha Latte</span><span class="menu-price">Rp 24.000</span></div><div class="menu-desc">Matcha Hokkaido dengan susu</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Strawberry Matcha Latte</span><span class="menu-price">Rp 28.000</span></div><div class="menu-desc">Strawberry, susu, dan matcha</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Virgin Mojito</span><span class="menu-price">Rp 25.000</span></div><div class="menu-desc">Mint, lime, dan soda segar</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Pink Berry Fizz</span><span class="menu-price">Rp 25.000</span></div><div class="menu-desc">Soda berry dengan mint</div></div>
+            </div>
+        </div>
+
+        <!-- Food -->
+        <div id="menu-food" class="menu-category" style="display:none">
+            <div class="menu-grid">
+                <div class="menu-item"><div class="menu-name"><span>Nasi Goreng Maison Ali</span><span class="menu-price">Rp 35.000</span></div><div class="menu-desc">Nasi goreng khas Indonesia dengan telur</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Nasi Goreng Thai</span><span class="menu-price">Rp 32.000</span></div><div class="menu-desc">Nasi goreng Thailand dengan nanas dan kismis</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Salted Egg Chicken Rice</span><span class="menu-price">Rp 39.000</span></div><div class="menu-desc">Ayam crispy saus telur asin Singapura</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Thai Basil Chicken Rice</span><span class="menu-price">Rp 27.000</span></div><div class="menu-desc">Ayam wangi kemangi khas Thailand</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Honey Butter Chicken Rice</span><span class="menu-price">Rp 28.000</span></div><div class="menu-desc">Ayam crispy saus honey butter Korea</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Dory Sambal Matah Rice</span><span class="menu-price">Rp 33.000</span></div><div class="menu-desc">Ikan dory crispy dengan sambal matah Bali</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Penne N Brulee</span><span class="menu-price">Rp 35.000</span></div><div class="menu-desc">Pasta penne dengan saus keju mozzarella</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Tuna Aglio Olio</span><span class="menu-price">Rp 35.000</span></div><div class="menu-desc">Spaghetti aglio olio dengan tuna</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Fettuccine al Funghi</span><span class="menu-price">Rp 37.000</span></div><div class="menu-desc">Pasta fettuccine saus jamur creamy</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Chicken Parmigiana</span><span class="menu-price">Rp 36.000</span></div><div class="menu-desc">Ayam crispy saus tomat dengan keju</div></div>
+            </div>
+        </div>
+
+        <!-- Snack -->
+        <div id="menu-snack" class="menu-category" style="display:none">
+            <div class="menu-grid">
+                <div class="menu-item"><div class="menu-name"><span>French Fries Garlic Mayo</span><span class="menu-price">Rp 16.000</span></div><div class="menu-desc">Kentang goreng dengan saus garlic mayo</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Garlic Bread</span><span class="menu-price">Rp 20.000</span></div><div class="menu-desc">Roti panggang garlic dan herbs</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Maison Ali's Platter</span><span class="menu-price">Rp 35.000</span></div><div class="menu-desc">Platter berisi fries, sosis, wonton</div></div>
+                <div class="menu-item"><div class="menu-name"><span>Tahu Cabai Garam</span><span class="menu-price">Rp 18.000</span></div><div class="menu-desc">Tahu crispy bumbu cabai garam</div></div>
+            </div>
+        </div>
+    </section>
+
+ <section id="galerry"><h2 style="margin-top: 50px;"></h2>
+        <h2 style="text-align: center;">Gallery</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+    <img src="https://cdn.phototourl.com/free/2026-05-26-2961ddb5-ec25-4323-99ba-9bd1e24e8efa.jpg" alt="Kopi Maison Ali" style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+</div>
+        <div class="gallery-item">
+    <img src="https://cdn.phototourl.com/free/2026-05-26-3d7506a4-0e58-4192-ba5a-4d3fbef8ac85.jpg" alt="Kopi Maison Ali" style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+</div>
+      <div class="gallery-item">
+    <img src="https://cdn.phototourl.com/free/2026-05-26-d0417375-f5c5-4417-9cbc-2fb3e09bf134.jpg" alt="Kopi Maison Ali" style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+</div>
+       <div class="gallery-item">
+    <img src="https://cdn.phototourl.com/free/2026-05-26-970542a1-5cfc-4411-8fd1-4a9a9fdbb3df.webp" alt="Kopi Maison Ali" style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+</div>
+
+    <!-- Lokasi -->
+    <section id="lokasi">
+        <div class="info-grid">
+            <div class="contact-info">
+                <h2>Kunjungi Kami</h2><br>
+               <div class="contact-item">
+    <i class="fas fa-map-marker-alt"></i> 
+    <strong>ALAMAT</strong><br>
+    Jl. Raya Ponti No.8, Wismasarinadi, Magersari, Kec. Sidoarjo, Kabupaten Sidoarjo, Jawa Timur 61212
+</div>
+                <div class="contact-item"><i class="far fa-clock"></i> <strong>JAM BUKA</strong><br>Senin: Tutup<br>Selasa - Minggu: 08:00 - 23:00</div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <strong>TELEPON</strong><br>+628133190434</div>
+                <div class="contact-item"><i class="fab fa-instagram"></i> <strong>INSTAGRAM</strong><br>@maisonali.id</div>
+                <a href="https://maps.google.com/?q=Jl.+Raya+Ponti+No.8+Sidoarjo" class="btn-primary" style="display: inline-block; margin-top: 10px;">Open Maps →</a>
+            </div>
+            <div class="map-item">
+                <i class="fas fa-map"></i> Google Maps di sini
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    © 2026 Maison Ali Cafe & Eatery — Tempat nyaman di hati Sidoarjo
+</footer>
+
+<script>
+    // Tab menu switching
+    const tabs = document.querySelectorAll('.tab-btn');
+    const categories = {
+        coffee: document.getElementById('menu-coffee'),
+        drinks: document.getElementById('menu-drinks'),
+        food: document.getElementById('menu-food'),
+        snack: document.getElementById('menu-snack')
+    };
+
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const cat = btn.getAttribute('data-cat');
+            for (let key in categories) {
+                categories[key].style.display = 'none';
+            }
+            categories[cat].style.display = 'block';
+        });
+    });
+</script>
+
+<!-- 
+==================== CARA GANTI FOTO HERO ====================
+Cari baris: <section class="hero-photo" style="background-image: url('');">
+Ganti jadi: <section class="hero-photo" style="background-image: url('LINK-FOTO-ANDA.jpg');">
+
+==================== CARA TAMBAH MENU ====================
+Copy paste ini ke dalam menu-grid yang sesuai:
+<div class="menu-item"><div class="menu-name"><span>Nama Menu</span><span class="menu-price">Rp Harga</span></div><div class="menu-desc">Deskripsi</div></div>
+-->
+</body>
+</html>
